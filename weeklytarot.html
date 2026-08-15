@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+    <meta charset="UTF-8">
+    <title>🔮 Weekly Tarot Reading</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle, #19022f, #070112);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 900px;
+            position: relative;
+        }
+
+        h1 {
+            color: gold;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: gold;
+            margin-bottom: 20px;
+        }
+
+        select {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .tarot-card {
+            width: 180px;
+            height: 260px;
+            perspective: 1000px;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .tarot-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 0 25px gold, 0 0 60px rgba(255, 215, 0, 0.4);
+        }
+
+        .tarot-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: 0.8s;
+        }
+
+        .tarot-card.flipped .tarot-inner {
+            transform: rotateY(180deg);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.7), 0 0 60px rgba(255, 215, 0, 0.4);
+        }
+
+        .front,
+        .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid gold;
+        }
+
+        .front img,
+        .back img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+        }
+
+        .labels {
+            display: flex;
+            justify-content: center;
+            gap: 120px;
+            margin-top: 10px;
+            color: gold;
+            font-weight: bold;
+        }
+
+        .result {
+            margin: 30px auto 0;
+            max-width: 700px;
+            border: 1.5px solid gold;
+            padding: 20px;
+            border-radius: 16px;
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            line-height: 1.7;
+            text-align: left;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(45deg, gold, orange);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px gold;
+        }
+
+       /* ===== Zodiac Wheel Background ===== */
+       .zodiac-wheel {
+            position: fixed;
+            inset: 0;
+            background-image: url("../image/wheel.png");
+            background-size: 1100px;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.11;
+            z-index: -1;
+            animation: spin 60s linear infinite;
+            pointer-events: none;
+            position: fixed;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔮 Weekly Tarot Reading</h1>
+        <p>သင့်ရဲ့တစ်နေတာကံကြမ္မာကို ဆန်းစစ်ကြည့်ရအောင်</p>
+        <p>ဗေဒင်မမေးခင် သင်၏စိတ်အား တည်ငြိမ်အောင်ထားပါ။</p>
+
+        <select id="category">
+            <option value="">မေးချင်တဲ့အကြောင်းအရာ ရွေးပါ</option>
+            <option value="love">💖 အချစ်ရေး</option>
+            <option value="career">💼 စီးပွားရေး</option>
+            <option value="education">📚 ပညာရေး</option>
+            <option value="health">🌿 ကျန်းမာရေး</option>
+            <option value="social">👥 လူမှုရေး</option>
+        </select>
+
+        <div class="cards">
+            <div class="tarot-card" id="c1">
+                <div class="tarot-inner">
+                    <div class="front"><img src="tarotimages/back.jpg"></div>
+                    <div class="back"><img id="img1"></div>
+                </div>
+            </div>
+            <div class="tarot-card" id="c2">
+                <div class="tarot-inner">
+                    <div class="front"><img src="tarotimages/back.jpg"></div>
+                    <div class="back"><img id="img2"></div>
+                </div>
+            </div>
+            <div class="tarot-card" id="c3">
+                <div class="tarot-inner">
+                    <div class="front"><img src="tarotimages/back.jpg"></div>
+                    <div class="back"><img id="img3"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result" id="result"></div>
+
+        <button id="drawBtn">ကဒ်ဖွင့်မယ်</button>
+        <button id="resetBtn">🔄 ကဒ်ပြန်ဖုံးမယ်</button>
+        <button id="backBtn">⬅ မူလနေရာသို့ပြန်သွားမယ်</button>
+    </div>
+    <div class="zodiac-wheel"></div>
+
+    <script>
+        // Major Arcana 22-card deck
+        const tarotDeck = [
+            {
+                name: "The Fool",
+                img: "tarotimages/fool.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အချစ်ရေးက အသစ်စတင်ဖို့ ဖိတ်ခေါ်နေပါတယ်။ မကြောက်ဘဲ စိတ်ဖွင့်ပါ။ အရင်အတွေ့အကြုံတွေကို ပိတ်ပင်မထားဘဲ စိတ်လွတ်လပ်စွာ ချစ်နိုင်မယ့်လပါ။",
+                    career: "အလုပ်အကိုင်မှာ စတင်မှုအသစ်၊ direction အသစ်ကို ဦးတည်တဲ့လဖြစ်ပါတယ်။ Risk ယူရမယ့်အချိန်ပါ။",
+                    education: "သင်ယူမှုအသစ် စတင်ဖို့ အကောင်းဆုံးလ။ မသိတာကို မကြောက်ပါနဲ့။",
+                    health: "စိတ်ပိုင်းဆိုင်ရာ လွတ်လပ်မှုက ကျန်းမာရေးကို ကောင်းစေမယ့်လပါ။",
+                    social: "ဆက်ဆံရေးအသစ်တွေ ပေါ်ပေါက်နိုင်ပြီး လူသစ်တွေက အရေးကြီးပါလိမ့်မယ်။"
+                }
+            },
+            {
+                name: "The Magician",
+                img: "tarotimages/magician.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အချစ်ရေးကို ကိုယ်တိုင် ဦးဆောင်ဖန်တီးရမယ့်လပါ။ ပြောချင်တာကို ပြောပါ။",
+                    career: "စွမ်းရည်၊ အရည်အချင်းတွေကို အသုံးချရင် အောင်မြင်နိုင်တဲ့လဖြစ်ပါတယ်။",
+                    education: "သင်ယူထားတာတွေကို လက်တွေ့အသုံးချရမယ့်လပါ။",
+                    health: "ကိုယ်တိုင်ထိန်းချုပ်မှုက ကျန်းမာရေးအတွက် အဓိကပါ။",
+                    social: "ပြောဆိုဆက်ဆံနိုင်စွမ်းက လူမှုရေးအောင်မြင်စေပါမယ်။"
+                }
+            },
+            {
+                name: "The High Priestess",
+                img: "tarotimages/high_priestess.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အချစ်ရေးကို အေးအေးဆေးဆေး ကြည့်ရမယ့်လပါ။ Intuition ကို ယုံပါ။",
+                    career: "အလုပ်မှာ အတွင်းအသံကို နားထောင်ရမယ့်အချိန်ပါ။",
+                    education: "သင်ယူမှုအတွင်း နက်ရှိုင်းတဲ့ နားလည်မှုရနိုင်ပါတယ်။",
+                    health: "စိတ်အေးချမ်းမှုကို ဦးစားပေးရမယ့်လပါ။",
+                    social: "လူရွေးပြီး ဆက်ဆံရမယ့်ကာလဖြစ်ပါတယ်။"
+                }
+            },
+            {
+                name: "The Empress",
+                img: "tarotimages/empress.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အချစ်ရေးက နွေးထွေးမှု၊ ဂရုစိုက်မှု၊ ပံ့ပိုးမှုတွေ ပြည့်နေပါတယ်။ Relationship ထဲမှာ nurturing ဖြစ်ရမယ့်ကာလပါ။ Single ဖြစ်ရင် ချစ်ခြင်းမေတ္တာကို သဘာဝကျကျ ဆွဲဆောင်နိုင်တဲ့လပါ။",
+                    career: "လုပ်ငန်းမှာ တိုးတက်မှု၊ အမြတ်အစွန်း၊ creative energy တွေ ပေါ်လာမယ့်လပါ။ မင်းစိုက်ထားတာတွေ အကျိုးပေါ်လာမယ်။",
+                    education: "သင်ယူမှုမှာ အားရစရာရလဒ်တွေ ရရှိမယ့်လ။ အရည်အချင်းတိုးတက်လာမယ်။",
+                    health: "ကိုယ်နဲ့စိတ်ကို ဂရုစိုက်ဖို့ အရေးကြီးတဲ့လ။ Rest နဲ့ nutrition ကို မမေ့ပါနဲ့။",
+                    social: "လူမှုရေးမှာ လူတွေက မင်းကို ချစ်ခင်ယုံကြည်လာမယ့်လပါ။"
+                }
+            },
+            {
+                name: "The Emperor",
+                img: "tarotimages/emperor.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အချစ်ရေးကို တည်ငြိမ်အောင်၊ စည်းကမ်းရှိအောင် ဆောင်ရွက်ရမယ့်လပါ။ Control များရင်တော့ သတိထားပါ။",
+                    career: "ခေါင်းဆောင်မှု၊ ဆုံးဖြတ်ချက်ပြတ်သားမှုလိုအပ်တဲ့လ။ Authority ရရှိနိုင်ပါတယ်။",
+                    education: "စည်းကမ်းနဲ့ ကြိုးစားရင် အောင်မြင်နိုင်တဲ့ကာလပါ။",
+                    health: "Routine နဲ့ discipline က ကျန်းမာရေးကို ကောင်းစေပါမယ်။",
+                    social: "လူမှုရေးမှာ ဦးဆောင်သူအဖြစ် မြင်ရနိုင်ပါတယ်။"
+                }
+            },
+            {
+                name: "The Hierophant",
+                img: "tarotimages/hierophant.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အချစ်ရေးကို traditional နည်းလမ်းနဲ့ စဉ်းစားရမယ့်လ။ Advice ကို နားထောင်ပါ။",
+                    career: "Mentor၊ ဆရာ၊ senior တွေရဲ့ အကြံဉာဏ်က အရေးကြီးပါလိမ့်မယ်။",
+                    education: "စာသင်၊ လေ့လာမှုကို စနစ်တကျ လိုက်နာရမယ့်လ။",
+                    health: "ဆေးဝါး၊ ဆရာဝန်အကြံဉာဏ်ကို လိုက်နာသင့်တဲ့အချိန်ပါ။",
+                    social: "အဖွဲ့အစည်း၊ community ထဲမှာ အရေးပါတဲ့အခန်းကဏ္ဍရနိုင်ပါတယ်။"
+                }
+            },
+            {
+                name: "The Lovers",
+                img: "tarotimages/lovers.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အချစ်ရေးနဲ့ပတ်သက်ပြီး အရေးကြီးတဲ့ ရွေးချယ်မှုတစ်ခု ရှိနိုင်ပါတယ်။ နှလုံးသားအတိုင်းရွေးပါ။",
+                    career: "Partnership၊ teamwork က အောင်မြင်မှုရစေမယ့်လ။",
+                    education: "ဘာကိုရွေးမလဲဆိုတာ ဆုံးဖြတ်ရမယ့်ကာလ။",
+                    health: "Balance ကို ဦးစားပေးပါ။",
+                    social: "ဆက်ဆံရေးတစ်ခုက အရေးကြီးလာမယ်။"
+                }
+            },
+            {
+                name: "The Chariot",
+                img: "tarotimages/chariot.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အချစ်ရေးကို ကိုယ်တိုင်ထိန်းချုပ်ပြီး ရှေ့ဆက်ရမယ့်လ။ Determination လိုအပ်ပါတယ်။",
+                    career: "အောင်မြင်မှုကို ရယူနိုင်မယ့်လ။ ကြိုးစားမှုအတွက် reward ရပါမယ်။",
+                    education: "စာမေးပွဲ၊ competition တွေမှာ အနိုင်ရနိုင်ပါတယ်။",
+                    health: "Willpower နဲ့ ပြန်ကောင်းလာမယ့်ကာလ။",
+                    social: "ကိုယ့်လမ်းကို ကိုယ်တိုင်ဦးဆောင်ရမယ့်လ။"
+                }
+            },
+            {
+                name: "Strength",
+                img: "tarotimages/strength.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ နူးညံ့တဲ့ သတ္တိ၊ စိတ်ရှည်မှုက အချစ်ရေးကို ကယ်တင်ပါလိမ့်မယ်။",
+                    career: "အခက်အခဲတွေကို စိတ်ရှည်စွာ ကျော်ဖြတ်နိုင်မယ့်လ။",
+                    education: "ကိုယ့်ကိုယ်ယုံကြည်မှုက အောင်မြင်မှုရစေပါမယ်။",
+                    health: "စိတ်ပိုင်းဆိုင်ရာ အားကောင်းလာမယ့်ကာလ။",
+                    social: "တည်ငြိမ်မှုက လူတွေကို ဆွဲဆောင်ပါမယ်။"
+                }
+            },
+            {
+                name: "The Hermit",
+                img: "tarotimages/hermit.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အချစ်ရေးကို တစ်ယောက်တည်း စဉ်းစားဖို့လိုတဲ့လ။ အမြန်မဆုံးဖြတ်ပါနဲ့။",
+                    career: "ကိုယ့်လမ်းကို ကိုယ်ရှာရမယ့်အချိန်ပါ။",
+                    education: "Self-study က အကျိုးရှိမယ့်လ။",
+                    health: "အနားယူဖို့လိုအပ်ပါတယ်။",
+                    social: "လူနည်းနည်းနဲ့ပဲ နေရတာ ပိုကောင်းပါလိမ့်မယ်။"
+                }
+            },
+            {
+                name: "Wheel of Fortune",
+                img: "tarotimages/wheel.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အချစ်ရေးအခြေအနေ မျှော်လင့်မထားတဲ့ဘက်ကို လှည့်နိုင်ပါတယ်။",
+                    career: "အလုပ်အကိုင်အခွင့်အရေးတွေ ပေါ်လာနိုင်ပါတယ်။",
+                    education: "ကံကောင်းမှု ပါဝင်လာမယ့်ကာလ။",
+                    health: "အခြေအနေ ပြောင်းလဲနိုင်ပါတယ်။",
+                    social: "လူမှုရေးမှာ unexpected event တွေ ရှိနိုင်ပါတယ်။"
+                }
+            },
+            {
+                name: "Justice",
+                img: "tarotimages/justice.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အမှန်တရားနဲ့ မျှတမှုကို အခြေခံပြီး ဆုံးဖြတ်ရမယ့်လ။",
+                    career: "Legal၊ contract ကိစ္စတွေကို သေချာစစ်ပါ။",
+                    education: "ရလဒ်က ကိုယ့်လုပ်ရပ်အပေါ်မူတည်ပါတယ်။",
+                    health: "Lifestyle ကို ပြန်ညှိရမယ့်အချိန်ပါ။",
+                    social: "အမှန်ကို ပြောရမယ့်ကာလ။"
+                }
+            },
+            {
+                name: "The Hanged Man",
+                img: "tarotimages/hanged_man.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အမြင်အသစ်နဲ့ အချစ်ရေးကို ကြည့်ရမယ့်လ။",
+                    career: "ခဏရပ်ပြီး စဉ်းစားရမယ့်အချိန်ပါ။",
+                    education: "မတူတဲ့နည်းနဲ့ လေ့လာရမယ့်ကာလ။",
+                    health: "အနားယူခြင်းက အရေးကြီးပါတယ်။",
+                    social: "အမြင်ပြောင်းရမယ့်ဆက်ဆံရေးတစ်ခုရှိနိုင်ပါတယ်။"
+                }
+            },
+            {
+                name: "Death",
+                img: "tarotimages/death.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာောင်းအဆုံးသတ်ပြီး အသစ်စတင်ရမယ့်ကာလ။",
+                    career: "အလုပ်အကိုင်အပြောင်းအလဲကြီး ရှိနိုင်ပါတယ်။",
+                    education: "Phase တစ်ခုပိတ်ပြီး အသစ်စတင်မယ်။",
+                    health: "အကျင့်တွေ ပြောင်းရမယ့်အချိန်ပါ။",
+                    social: "မလိုအပ်တဲ့ဆက်ဆံရေးတွေ ဖြတ်တောက်ရမယ့်လ။"
+                }
+            },
+            {
+                name: "Temperance",
+                img: "tarotimages/temperance.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ ညှိနှိုင်းမှုနဲ့ balance က အချစ်ရေးကို ကယ်တင်ပါလိမ့်မယ်။",
+                    career: "အလုပ်နဲ့ဘဝ balance ရှာရမယ့်လ။",
+                    education: "အလွန်အကျွံမလုပ်ဘဲ တဖြည်းဖြည်း တိုးတက်ပါ။",
+                    health: "Moderation က အရေးကြီးပါတယ်။",
+                    social: "ညှိနှိုင်းမှုက အဆင်ပြေစေပါမယ်။"
+                }
+            },
+            {
+                name: "The Devil",
+                img: "tarotimages/devil.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ Attachment၊ obsession ကို သတိထားပါ။",
+                    career: "အလုပ်မှာ ဖိအား၊ dependency ဖြစ်နိုင်ပါတယ်။",
+                    education: "ပျင်းရိမှုကို အနိုင်ယူပါ။",
+                    health: "Bad habits တွေကို သတိထားပါ။",
+                    social: "Toxic relationship တွေကို သတိထားရမယ့်လ။"
+                }
+            },
+            {
+                name: "The Tower",
+                img: "tarotimages/tower.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ ရုတ်တရက်ပြောင်းလဲမှုကြီးတွေ ဖြစ်နိုင်ပါတယ်။",
+                    career: "အလုပ်အကိုင်မှာ shock ဖြစ်နိုင်တဲ့ သတင်းရှိနိုင်ပါတယ်။",
+                    education: "အမြင်အပြောင်းအလဲကြီး ရှိနိုင်ပါတယ်။",
+                    health: "Stress ကို သတိထားပါ။",
+                    social: "အမှန်တရားပေါ်လာမယ့်ကာလ။"
+                }
+            },
+            {
+                name: "The Star",
+                img: "tarotimages/star.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အချစ်ရေးမှာ မျှော်လင့်ချက် ပြန်ရလာမယ့်လ။",
+                    career: "အနာဂတ်အတွက် အလင်းရောင်တွေ့မယ့်အချိန်ပါ။",
+                    education: "Motivation ပြန်ရလာမယ်။",
+                    health: "Healing ကာလဖြစ်ပါတယ်။",
+                    social: "အပြုသဘောဆောင်တဲ့ လူတွေ ဝင်လာမယ်။"
+                }
+            },
+            {
+                name: "The Moon",
+                img: "tarotimages/moon.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ မရှင်းလင်းမှု၊ သံသယတွေ ရှိနိုင်ပါတယ်။",
+                    career: "အလုပ်မှာ အရာအားလုံး မပြည့်စုံသေးပါ။",
+                    education: "Confusion ကို ဖြည်းဖြည်းရှင်းပါ။",
+                    health: "စိတ်ဖိစီးမှုကို သတိထားပါ။",
+                    social: "အရာအားလုံးကို မယုံကြည်ခင် စဉ်းစားပါ။"
+                }
+            },
+            {
+                name: "The Sun",
+                img: "tarotimages/sun.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ ပျော်ရွှင်မှု၊ အောင်မြင်တဲ့အချစ်ရေး ရရှိမယ့်လ။",
+                    career: "အလုပ်မှာ အောင်မြင်မှုကြီး ရရှိမယ်။",
+                    education: "နားလည်မှု အမြင့်ဆုံးရောက်မယ့်ကာလ။",
+                    health: "Energy ပြည့်ဝလာမယ်။",
+                    social: "လူမှုရေးမှာ ပျော်ရွှင်မှု ပြည့်နေမယ်။"
+                }
+            },
+            {
+                name: "Judgement",
+                img: "tarotimages/judgement.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အချစ်ရေးကို ပြန်လည်သုံးသပ်ရမယ့်လ။",
+                    career: "အလုပ်အကိုင်မှာ Call တစ်ခု ရနိုင်ပါတယ်။",
+                    education: "အကဲဖြတ်မှုအတွက် အရေးကြီးတဲ့ကာလ။",
+                    health: "Lifestyle ပြန်ပြင်ဖို့အချိန်ပါ။",
+                    social: "အဟောင်းတွေကို ပြန်လည်ရှင်းလင်းရမယ့်လ။"
+                }
+            },
+            {
+                name: "The World",
+                img: "tarotimages/world.jpg",
+                meanings: {
+                    love: "ဒီအပတ်မှာ အချစ်ရေး ပြည့်စုံမှု၊ စိတ်ချမ်းသာမှု ရရှိမယ်။",
+                    career: "အလုပ်အကိုင်မှာ Goal ပြီးမြောက်မယ့်လ။",
+                    education: "သင်ယူမှုအဆုံးသတ်ပြီး အောင်မြင်ပါမယ်။",
+                    health: "Balance ပြည့်ဝလာမယ်။",
+                    social: "လူမှုရေးမှာ အပြည့်အဝ စိတ်ကျေနပ်မှုရရှိမယ်။"
+                }
+            }
+        ];
+        
+        const drawBtn = document.getElementById("drawBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const backBtn = document.getElementById("backBtn");
+        const categorySelect = document.getElementById("category");
+        const resultEl = document.getElementById("result");
+        const cardIds = ["img1", "img2", "img3"];
+        const cardContainers = ["c1", "c2", "c3"];
+
+        // Draw Cards
+        drawBtn.onclick = () => {
+            const cat = categorySelect.value;
+            if (!cat) { alert("အကြောင်းအရာ ရွေးပါ"); return; }
+
+            const shuffled = tarotDeck.map(v => ({ v, sort: Math.random() })).sort((a, b) => a.sort - b.sort).map(obj => obj.v);
+            const picks = shuffled.slice(0, 3);
+
+            // Show cards and flip
+            picks.forEach((card, i) => {
+                document.getElementById(cardIds[i]).src = card.img;
+                document.getElementById(cardContainers[i]).classList.add("flipped");
+            });
+
+            // Past verb 2 style
+            const pastVerbs = ["experienced", "learned", "discovered", "realized", "embraced", "encountered"];
+            const pastText = picks[0].meanings[cat] + " (Already " + pastVerbs[Math.floor(Math.random() * pastVerbs.length)] + ")";
+
+            // Present & Future
+            const presentText = picks[1].meanings[cat];
+            const futureText = picks[2].meanings[cat];
+
+            // Combine result
+            resultEl.innerHTML = `<strong>📜</strong> ${pastText}<br><br>
+    <strong>🔹 </strong> ${presentText}<br><br>
+    <strong>🔮</strong> ${futureText}`;
+
+            drawBtn.disabled = true;
+        };
+
+        // Reset cards
+        resetBtn.onclick = () => {
+            cardIds.forEach((id, i) => {
+                document.getElementById(id).src = "dailytarotimages/back.jpg";
+                document.getElementById(cardContainers[i]).classList.remove("flipped");
+            });
+            resultEl.innerHTML = "";
+            drawBtn.disabled = false;
+        };
+
+        // Back button
+        backBtn.onclick = () => {
+            window.location.href = "Tarot.html";
+        };
+    </script>
+</body>
+
+</html>

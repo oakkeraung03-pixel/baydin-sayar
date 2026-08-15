@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<title>မြန်မာဗေဒင်</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+     parent {
+            display: flex;
+            justify-content: space-between;
+        }
+
+:root{
+    --bg-main:#14123a;
+    --bg-top:#24206b;
+
+    --card-bg:#2b2a5f;
+    --card-glow:#3c3aa3;
+
+    --gold:#ffbf2f;
+    --gold-light:#ffe08a;
+
+    --text:#ffffff;
+    --text-soft:#d4d6ff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Noto Sans Myanmar',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at top,var(--bg-top),var(--bg-main));
+    color:var(--text);
+}
+
+/* ================= NAVBAR ================= */
+
+nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 38px;
+            height: auto;
+        }
+
+        .logo span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffd369
+        }
+
+        nav h2 {
+            color: #f3f0eb;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #f9f9f9;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffd369;
+        }
+
+
+.hero{
+    text-align:center;
+    padding:60px 20px 30px;
+}
+
+.hero h1{
+    font-size:34px;
+    margin-bottom:12px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-light));
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    color:var(--text-soft);
+    line-height:1.7;
+}
+
+/* ================= CARDS ================= */
+.cards{
+    padding:50px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:40px;
+}
+
+.card{
+    position:relative;
+    background:linear-gradient(180deg,#2f2e6d,#26255a);
+    border-radius:26px;
+    padding:30px 26px 36px;
+    text-align:center;
+    overflow:hidden;
+    box-shadow:0 25px 60px rgba(0,0,0,.5);
+    transition:.4s ease;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    background:linear-gradient(120deg,transparent,var(--card-glow),transparent);
+    opacity:.25;
+    pointer-events: none; 
+}
+
+.card:hover{
+    transform:translateY(-16px) scale(1.04);
+    box-shadow:0 35px 80px rgba(0,0,0,.7);
+}
+
+/* ================= ICON ================= */
+.icon{
+    font-size:42px;
+    margin-bottom:14px;
+    filter:drop-shadow(0 0 12px rgba(255,191,47,.8));
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+    100%{transform:translateY(0)}
+}
+
+.card h3{
+    font-size:20px;
+    color:var(--gold);
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:14px;
+    color:var(--text-soft);
+    line-height:1.7;
+    margin-bottom:22px;
+}
+
+/* ================= BUTTON ================= */
+.card button{
+    padding:12px 38px;
+    border:none;
+    border-radius:30px;
+    font-weight:700;
+    cursor:pointer;
+    color:#3a2500;
+    background:linear-gradient(90deg,var(--gold),var(--gold-light));
+    box-shadow:
+        0 0 12px rgba(255,191,47,.8),
+        0 0 35px rgba(255,191,47,.6);
+    animation:glow 2.2s infinite alternate;
+    transition:.25s;
+}
+
+.card button:hover{
+    transform:scale(1.15);
+}
+
+@keyframes glow{
+    from{
+        box-shadow:
+            0 0 10px rgba(255,191,47,.6),
+            0 0 22px rgba(255,191,47,.4);
+    }
+    to{
+        box-shadow:
+            0 0 22px rgba(255,191,47,1),
+            0 0 55px rgba(255,191,47,.9);
+    }
+}
+
+/* ================= FOOTER ================= */
+.contact-icon img {
+            transition: 0.3s;
+        }
+
+        .contact-icon:hover img {
+            transform: scale(1.3);
+            filter: drop-shadow(0 0 10px #ffd369);
+        }
+
+        .contact-title {
+            font-size: 28px;
+            color: #ffd369;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+            letter-spacing: 2px;
+        }
+
+        .contact-title::after {
+            content: "";
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, #ffd369, transparent);
+            position: absolute;
+            left: 20%;
+            bottom: -8px;
+        }
+
+        .contact-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-icon img {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact-icon:hover img {
+            transform: scale(1.3);
+            filter: drop-shadow(0 0 12px #ffd369);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+</style>
+</head>
+
+<body>
+    <parent>
+        <div>ဗုဒ္ဓံ</div>
+        <div>ဓမ္မံ</div>
+        <div>သံဃံ</div>
+    </parent>
+
+
+<!-- NAV -->
+<nav>
+    <div class="logo">
+        <img src="../image/logo1.png" alt="logo">
+        <span>ဗေဒင်ဆရာ</span>
+    </div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Tarot.html">Tarot</a></li>
+        <li><a href="mmbd.html">မြန်မာဗေဒင်</a></li>
+        <li><a href="lawkei.html">လောကီရေးရာအဖြာဖြာ</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+<!-- HERO -->
+<div class="hero">
+    <h1>မြန်မာ့ရိုးရာဗေဒင်များ</h1>
+    <p>
+        မြန်မာ့ရိုးရာဗေဒင်ပညာအရ  
+        သင့်ဘဝအတွက် ကံကြမ္မာနှင့် လမ်းညွှန်ချက်များကို
+        ခေတ်မီပုံစံဖြင့် တင်ဆက်ပေးပါသည်။
+    </p>
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+
+    <div class="card">
+        <div class="icon">📜</div>
+        <h3>မဟာဘုတ်</h3>
+        <p>မွေးနေ့အပေါ် အခြေခံ၍ ဘဝလမ်းကြောင်းကို ခန့်မှန်းပေးသည်။</p>
+        <button onclick="Maharboote()">See More</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🪐</div>
+        <h3>သက်ရောက်တွက်ချက်မှု</h3>
+        <p>သက်ရောက်မှုများကို တွက်ချက်ပေးသည်။</p>
+        <button onclick="tatyout()">See More</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🌙</div>
+        <h3>ရိုးရာလဂ်ဆန်း</h3>
+        <p>မြန်မာ့ရိုးရာနည်းဖြင့် ကံကြမ္မာတွက်ချက်ခြင်း။</p>
+        <button onclick="yoeyar()">See More</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">⏳</div>
+        <h3>အာယုနက္ခက်ဗေဒင်</h3>
+        <p>အသက်တာနှင့် အာယုကို ခန့်မှန်းပေးသည်။</p>
+        <button onclick="arruu()">See More</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">💍</div>
+        <h3>ဘဝအိမ်ထောင်ဘက်တွက်ရအောင်</h3>
+        <p>အိမ်ထောင်ရေး အခြေအနေများကို လေ့လာနိုင်သည်။</p>
+        <button onclick="marrie()">See More</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🏠</div>
+        <h3>အိမ်ဗေဒင်</h3>
+        <p>အိမ်နှင့် နေရာ သင့်လျော်မှုကို စစ်ဆေးနိုင်သည်။</p>
+        <button onclick="homebd()">See More</button>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer id="contact" style="padding: 40px; background: rgba(0,0,0,0.4); text-align: center; color:#fff;">
+    
+    <!-- Contact Title -->
+    <h2 class="contact-title">Contact</h2>
+
+    <div class="contact-icons">
+        <a href="mailto:info@vedinsayar.com" class="contact-icon">
+            <img src="../image/email.png">
+        </a>
+
+        <a href="tel:+959123456789" class="contact-icon">
+            <img src="../image/phone.png">
+        </a>
+
+        <a href="https://facebook.com/vedinsayar" target="_blank" class="contact-icon">
+            <img src="../image/facebook.png">
+        </a>
+
+        <a href="https://t.me/vedinsayar" target="_blank" class="contact-icon">
+            <img src="../image/telegram.png">
+        </a>
+
+        <a href="https://www.tiktok.com/@oakker.aung01" target="_blank" class="contact-icon">
+            <img src="../image/tiktok.png">
+        </a>
+
+        <a href="https://www.instagram.com/vedinsayar" target="_blank" class="contact-icon">
+            <img src="../image/instagram.png">
+        </a>
+    </div>
+
+    <div style="margin-top: 20px; font-size:13px; opacity:0.8;">
+        © 2026 ဗေဒင်ဆရာ | All Rights Reserved
+    </div>
+</footer>
+
+<script>
+function Maharboote(){
+    window.location.href="maharboote.html";
+}
+function tatyout(){
+    window.location.href="tatyout.html";
+}
+function yoeyar(){
+    window.location.href="yoeyar.html";
+}
+function arruu(){
+    window.location.href="arruu.html";
+}
+function marrie(){
+    window.location.href="marrie.html";
+}
+function homebd(){
+    window.location.href="homebd.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <title>ဘဝအိမ်ထောင်ဘက်တွက်ရအောင်</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Myanmar Text", sans-serif;
+            background: linear-gradient(180deg, #1c1b3a, #2e2b6f);
+            color: #ffffff;
+        }
+
+        header {
+            background: #1a1835;
+            padding: 15px 30px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffcc33;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #3a3772;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            text-align: center;
+            color: #ffcc33;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #ff9900, #ffcc33);
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .result {
+            margin-top: 30px;
+            background: #2b295a;
+            padding: 20px;
+            border-radius: 15px;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: #ffcc33;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 15px;
+            font-size: 14px;
+            color: #cccccc;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(45deg, gold, orange);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px gold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    ဘဝအိမ်ထောင်ဘက်တွက်ရအောင်
+</header>
+
+<div class="container">
+    <h2>မွေးနေ့ထည့်ပါ</h2>
+
+    <label>မွေးနေ့</label>
+    <input type="date" id="birthDate">
+
+    <button onclick="calculatePartner()">တွက်ချက်မည်</button>
+    <button id="backBtn">⬅ မူလနေရာသို့ပြန်သွားမယ်</button>
+
+    <div class="result" id="result" style="display:none;"></div>
+</div>
+
+<footer>
+    © 2026 ဘဝအိမ်ထောင်ဘက်ဗေဒင်
+</footer>
+
+<script>
+function calculatePartner() {
+    const input = document.getElementById("birthDate").value;
+    if (!input) {
+        alert("မွေးနေ့ရွေးပါ");
+        return;
+    }
+
+    const date = new Date(input);
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+
+    // Myanmar Year conversion
+    let myYear;
+    if (month < 4 || (month === 4 && day < 16)) {
+        myYear = year - 639;
+    } else {
+        myYear = year - 638;
+    }
+
+    let remainder = (myYear - 1) % 7;
+    if (remainder < 0) remainder += 7;
+
+    const meanings = [
+        "လူပျိုစင်စစ်၊ အပျိုစင်စစ်နှင့် အိမ်ထောင် ကျပါလိမ့်မည်။ အိမ်ထောင်ရေး ခိုင်မြဲပြီး သာယာမှုအပေါင်း ပြည့်စုံမည်။ စိတ်ချမ်းသာမှုရရှိမည်။ အိမ်ထောင် တစ်ဆက်တည်းပင် ဖြစ်ပါလိမ့်မည်။ ",
+        "မိမိထက် အသက်အရွယ်ကြီးသူနှင့် အိမ်ထောင်ကျပါက အိမ်ထောင်တစ်ဆက်တည်း ဖြစ်ပါမည်။ အကယ်၍ မိမိထက် အသက်ငယ်ရွယ်သူနှင့် အိမ်ထောင်ကျပါမူ အိမ်ထောင်နှစ်ဆက် ဖြစ်သွားတတ်ပါသည်။",
+        "ရည်စားဦးနှင့် လွဲချော်တတ်ပါသည်။ ချစ်သူ၏ သစ္စာဖောက်ခြင်းကို ခံရတတ်သည်။ မလယ်မဝယ်နှင့် မဟုတ်မဟတ်တာတွေနှင့် ညားတတ်ပါသည်။ အိမ်ထောင်ဆက်လည်း များတတ်ပါသည်။",
+        "အိမ်ထောင်တစ်ဆက်တည်း ဖြစ်ပါသည်။ အိမ်ထောင်ရေး သာယာပါလိမ့်မည်။ မိမိအလို ရှိသူနှင့် ဖူးစာဆုံပါမည်။ မိမိအပေါ်လည်း လွန်စွာ ချစ်မြတ်နိုးပါလိမ့်မည်။",
+        "အရှုပ်အရှင်း မကင်းစွာဖြင့် အိမ်ထောင်ရက်သား ကျတတ်ပါသည်။ အိမ်ထောင်ကျပြီးသော်လည်း စိတ်ချမ်းသာမှု မရနိုင်ပါ။ အိမ်ထောင်ပြိုကွဲဖို့ရာ အကန့်အကြောင်းကြီး ရှိနေပါသည်။ ဇာတ်လမ်းတွဲအသစ်များက စောင့်ကြိုနေပါသည်။",
+        "အိမ်ထောင်ဘက်တွေ များနေပါလိမ့်မည်။ တစ်ခုလပ်သော်လည်းကောင်း၊ အိမ်ထောင်ပျက်၊ ဇာတ်လမ်းအထွေထွေ ရှိခဲ့ဖူးသူနှင့် အိမ်ထောင်ကျတတ်သည်။ အိမ်ထောင်ကျပြီးသော်လည်း သာယာချမ်းမြေ့ခြင်း ကင်းနေပါလိမ့်မည်။",
+        "အိမ်ထောင်ရေး သာယာပါလိမ့်မည်။ ကိုယ်မျှော်မှန်းထားသူနှင့် ဖူးစာဖက်ရမည်။ မိမိအား ချစ်မြတ်နိုးလိမ့်မည်။ ဘဝခရီး၌ အိမ်ထောင်ဖက်ကြောင့် စိတ်ချမ်းသာရမည်။ ဖူးစာရှင်သည် ခြောက်ပြစ်ကင်း သဲလဲစင်ဖြစ်၏။ "
+    ];
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML = `
+        မြန်မာခုနှစ် : <span class="highlight">${myYear}</span><br>
+        ဘဝအိမ်ထောင်ဘက်အဓိပ္ပါယ် : <span class="highlight">${meanings[remainder]}</span>
+    `;
+}
+
+document.addEventListener("DOMContentLoaded",
+            function () {
+
+                const backBtn = document.getElementById("backBtn");
+
+                backBtn.addEventListener("click", function () {
+                    window.location.href = "mmbd.html";
+                });
+            });
+</script>
+
+</body>
+</html>
